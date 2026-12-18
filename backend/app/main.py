@@ -8,7 +8,7 @@ from docx import Document
 import requests
 
 app=FastAPI(title="HackPath AI API",version="1.0.0")
-app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173"],allow_methods=["*"],allow_headers=["*"])
+app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173"]+[o for o in os.getenv("CORS_ORIGINS","").split(",") if o],allow_origin_regex=r"https://hackpath[a-z0-9-]*\.vercel\.app",allow_methods=["*"],allow_headers=["*"])
 CATALOGUE=json.loads((Path(__file__).parent/"data/sih2026.json").read_text())
 SKILLS=["python","react","fastapi","javascript","typescript","node","postgresql","sql","machine learning","deep learning","computer vision","nlp","llm","tensorflow","pytorch","iot","embedded","fpga","vlsi","arduino","raspberry pi","gis","cybersecurity","blockchain","figma","docker"]
 
