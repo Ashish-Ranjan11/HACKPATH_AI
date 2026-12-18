@@ -19,6 +19,10 @@ def match(problem,members,hours):
  score=round(skill*.52+feasibility*.33+beginner*.15)
  return {"id":d["id"],"title":d["title"],"theme":d["theme"],"organization":d["organization"],"track":d["track"],"score":score,"skillScore":skill,"feasibility":feasibility,"covered":covered,"gaps":missing,"payload":d}
 
+@app.get("/")
+def root():
+    return {"service": "HackPath AI API", "status": "ok", "health": "/api/health", "docs": "/docs"}
+
 @app.get("/api/health")
 def health(): return {"ok":True,"catalogue":len(CATALOGUE),"software":172,"hardware":54}
 @app.get("/api/problem-statements")
